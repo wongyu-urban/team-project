@@ -1,0 +1,36 @@
+const {chromium}=require('C:/Users/당근/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const path=require('path'),fs=require('fs'),{pathToFileURL}=require('url');
+(async()=>{
+ const root=path.resolve(__dirname,'..'),out=path.join(root,'output'),errors=[];
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:1100}});page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(pathToFileURL(path.join(out,'topic_brief.html')).href);
+ const initial=await page.evaluate(()=>({total:window.auditMapTotal,inspection:window.gridInspection}));
+ if(initial.total!==4010503)throw Error('Initial total '+initial.total);
+ await page.locator('#gridtop button').nth(1).click();
+ const second=await page.evaluate(()=>window.gridInspection);
+ if(second.id===initial.inspection.id)throw Error('Selection failed');
+ await page.selectOption('#value','2025-01');
+ if(await page.evaluate(()=>window.auditMapTotal)!==99510)throw Error('Month total');
+ await page.selectOption('#district',{label:'강남구'});
+ if(await page.evaluate(()=>window.auditMapTotal)!==10229)throw Error('District total');
+ await page.locator('#gridtop button').first().click();
+ const filtered=await page.evaluate(()=>window.gridInspection);
+ const box=await page.locator('svg.map').getAttribute('viewBox');await page.click('#zoomselected');
+ if(await page.locator('svg.map').getAttribute('viewBox')===box)throw Error('Zoom failed');
+ await page.click('#zoomreset');
+ await page.locator('#explore').screenshot({path:path.join(out,'qa_grid_desktop.png')});
+ await page.selectOption('#district','all');await page.selectOption('#value','all');
+ const zero=await page.evaluate(()=>mapCounts.findIndex(n=>n===0));
+ if(zero>=0){await page.selectOption('#gridchoose',String(zero));if(await page.evaluate(()=>window.gridInspection.total)!==0)throw Error('Zero grid');}
+ await page.selectOption('#mode','weekday');await page.selectOption('#value','0');
+ const weekday=await page.evaluate(()=>window.auditMapTotal);
+ await page.selectOption('#mode','hour');await page.selectOption('#value','12');
+ const hour=await page.evaluate(()=>window.auditMapTotal);
+ await page.setViewportSize({width:390,height:844});await page.reload();
+ if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Mobile overflow');
+ await page.locator('#explore').screenshot({path:path.join(out,'qa_grid_mobile.png')});
+ if(errors.length)throw Error(errors.join(';'));
+ fs.writeFileSync(path.join(root,'data/processed/grid_explorer_qa.json'),JSON.stringify({initial,second,filtered,weekday,hour,zero,zoom:true,mobile_no_overflow:true,errors},null,2));
+ await browser.close();console.log('Grid explorer verified');
+})().catch(e=>{console.error(e);process.exit(1)});

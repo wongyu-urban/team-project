@@ -1,0 +1,11 @@
+pandas
+numpy
+requests
+python-dotenv
+geopandas
+shapely
+pyproj
+scikit-learn
+matplotlib
+folium
+nbformat

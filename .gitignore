@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+data/raw/
+data/
+output/
+sites/
+.wrangler/
+node_modules/
+*.log
