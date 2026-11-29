@@ -9,3 +9,5 @@ sites/
 .wrangler/
 node_modules/
 *.log
+추가 분석자료/
+site/**/qa_*.png

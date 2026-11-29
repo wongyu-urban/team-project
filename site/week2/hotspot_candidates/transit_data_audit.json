@@ -1,0 +1,60 @@
+{
+  "candidate_count": 25,
+  "candidate_period": "2023-01-01 to 2025-09-30",
+  "stop_file": "서울시버스정류소위치정보(20261102).xlsx",
+  "bus_stop_total": 11223,
+  "stops_within_500m_any_candidate": 156,
+  "boarding_file": "BUS_STATION_BOARDING_MONTH_202610.csv",
+  "boarding_rows": 1233359,
+  "boarding_local_rows": 20600,
+  "boarding_dates": [
+    20261001,
+    20261002,
+    20261003,
+    20261004,
+    20261005,
+    20261006,
+    20261007,
+    20261008,
+    20261009,
+    20261010,
+    20261011,
+    20261012,
+    20261013,
+    20261014,
+    20261015,
+    20261016,
+    20261017,
+    20261018,
+    20261019,
+    20261020,
+    20261021,
+    20261022,
+    20261023,
+    20261024,
+    20261025,
+    20261026,
+    20261028,
+    20261029,
+    20261030,
+    20261031
+  ],
+  "boarding_missing_date": [
+    "20261027"
+  ],
+  "service_file": "tpss_sta_route_hturn_2026.11.09-11.15.zip",
+  "service_rows_within_500m": 8531,
+  "center_stop_counts": {
+    "50": 0,
+    "100": 6,
+    "250": 22,
+    "500": 25
+  },
+  "median_nearest_stop_center_m": 142.49670460214116,
+  "member_report_weight_near_stop_pct": {
+    "50": 6.638462953363543,
+    "100": 40.89928598899721,
+    "250": 93.58393391635872
+  },
+  "limitations": "Transit observations are from Oct/Nov 2026, after the historic report period. Boarding totals are stop counts, not unique people. Straight-line proximity is not walking-network distance."
+}

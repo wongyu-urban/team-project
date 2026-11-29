@@ -1,0 +1,192 @@
+{
+  "shops_2024": {
+    "file": "소상공인시장진흥공단_상가(상권)정보_20240630.zip",
+    "seoul_rows": 477376,
+    "unique_ids": 477376,
+    "invalid_coordinates": 0,
+    "near_sites_rows": 28324
+  },
+  "shops_2025": {
+    "file": "소상공인시장진흥공단_상가(상권)정보_20250630.zip",
+    "seoul_rows": 536113,
+    "unique_ids": 536113,
+    "invalid_coordinates": 0,
+    "near_sites_rows": 31969
+  },
+  "shops_2026": {
+    "file": "소상공인시장진흥공단_상가(상권)정보_20260630.zip",
+    "seoul_rows": 554091,
+    "unique_ids": 554091,
+    "invalid_coordinates": 0,
+    "near_sites_rows": 33098
+  },
+  "bus_2024": {
+    "file": "BUS_STATION_BOARDING_MONTH_202406.csv",
+    "rows": 1228329,
+    "observed_dates": [
+      20240601,
+      20240602,
+      20240603,
+      20240604,
+      20240605,
+      20240606,
+      20240607,
+      20240608,
+      20240609,
+      20240610,
+      20240611,
+      20240612,
+      20240613,
+      20240614,
+      20240615,
+      20240616,
+      20240617,
+      20240618,
+      20240619,
+      20240620,
+      20240621,
+      20240622,
+      20240623,
+      20240624,
+      20240625,
+      20240626,
+      20240627,
+      20240628,
+      20240629,
+      20240630
+    ],
+    "missing_dates": [],
+    "joined_stop_ids": 160,
+    "nearby_stop_ids": 184,
+    "stop_observed_days_min": 15
+  },
+  "bus_2025": {
+    "file": "BUS_STATION_BOARDING_MONTH_202506.csv",
+    "rows": 1224340,
+    "observed_dates": [
+      20250601,
+      20250602,
+      20250603,
+      20250604,
+      20250605,
+      20250606,
+      20250607,
+      20250608,
+      20250609,
+      20250610,
+      20250611,
+      20250612,
+      20250613,
+      20250614,
+      20250615,
+      20250616,
+      20250617,
+      20250618,
+      20250619,
+      20250620,
+      20250621,
+      20250622,
+      20250623,
+      20250624,
+      20250625,
+      20250626,
+      20250627,
+      20250628,
+      20250629,
+      20250630
+    ],
+    "missing_dates": [],
+    "joined_stop_ids": 161,
+    "nearby_stop_ids": 184,
+    "stop_observed_days_min": 19
+  },
+  "bus_2026": {
+    "file": "BUS_STATION_BOARDING_MONTH_202606.csv",
+    "rows": 1235729,
+    "observed_dates": [
+      20260601,
+      20260602,
+      20260603,
+      20260604,
+      20260605,
+      20260606,
+      20260607,
+      20260608,
+      20260609,
+      20260610,
+      20260611,
+      20260612,
+      20260613,
+      20260614,
+      20260615,
+      20260616,
+      20260617,
+      20260618,
+      20260619,
+      20260620,
+      20260621,
+      20260622,
+      20260623,
+      20260624,
+      20260625,
+      20260626,
+      20260627,
+      20260628,
+      20260629,
+      20260630
+    ],
+    "missing_dates": [],
+    "joined_stop_ids": 162,
+    "nearby_stop_ids": 184,
+    "stop_observed_days_min": 21
+  },
+  "subway": {
+    "nearby_unique_names": 30,
+    "unmatched_names_202506": [],
+    "method": "station name normalized; ridership summed across lines; station coordinates median across lines; not entrance coordinates"
+  },
+  "market": {
+    "covered_sites": 43,
+    "uncovered_site_ids": [
+      "30m-064",
+      "C01",
+      "C09",
+      "C14",
+      "C15",
+      "C18",
+      "C21"
+    ],
+    "selection": "smallest containing polygon; contextual value, not buffer population; noncoverage remains missing"
+  },
+  "public_parking": {
+    "rows": 63,
+    "coordinates_original": 8,
+    "recovered_exact_address": 2,
+    "unresolved": 53,
+    "unresolved_yeoksam": [
+      "역삼1동문화센터 공영주차장(구)",
+      "도곡로21길7 공영주차장(구)",
+      "역삼문화공원 제2호 주차장(구)",
+      "테헤란로26길(구)",
+      "도곡로327 공영주차장(구)",
+      "역삼문화공원 제1호 주차장(구)",
+      "한티역 노상공영주차장(구)"
+    ],
+    "raw_rows": 153,
+    "repeated_rows_rule": "one-space records count distinct coordinates; representative location median; ambiguous capacities missing"
+  },
+  "walking": {
+    "status": "not joined",
+    "reason": "xlsx has only node/link type definitions; no node coordinates or edge geometry"
+  },
+  "periods": {
+    "historical_snapshots": [
+      "202406",
+      "202506"
+    ],
+    "post_report_snapshot": "202606",
+    "missing_2023": true,
+    "bus_geometry": "20261102",
+    "warning": "June snapshots do not represent every month of 2023-2025"
+  }
+}

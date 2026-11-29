@@ -1,0 +1,14 @@
+const {chromium}=require('C:/Users/당근/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const path=require('path'),{pathToFileURL}=require('url'),assert=require('assert');
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(pathToFileURL(path.resolve('output/topic_brief.html')).href);assert.equal(await page.locator('[id^="stage-"]').count(),8);
+await page.locator('.comparison-grid').first().screenshot({path:'output/hotspot_candidates/team_share/qa_bars.png'});
+await page.locator('[data-presence-radius="50"]').click();assert(await page.locator('.facility-panel[data-radius="50"]').isVisible());
+await page.locator('[data-presence-radius="100"]').click();await page.locator('.facility-panel[data-radius="100"]').screenshot({path:'output/hotspot_candidates/team_share/qa_presence.png'});
+await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow');
+await page.goto(pathToFileURL(path.resolve('output/hotspot_candidates/team_share/environment_map.html')).href);
+assert.equal(await page.locator('.pin').count(),50);await page.selectOption('#metric','shops_2025');await page.selectOption('#radius','50');await page.check('#buffer');
+await page.locator('.pin').first().click({force:true});assert((await page.locator('#detail').innerText()).includes('50m'));
+await page.setViewportSize({width:1200,height:1000});await page.screenshot({path:'output/hotspot_candidates/team_share/qa_map.png'});
+assert.deepEqual(errors,[]);console.log('PASS: 8 sections, radius switching, 50 map markers, map controls, mobile width, no page errors');await browser.close();})();

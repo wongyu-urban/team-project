@@ -1,5 +1,14 @@
 # 서울 불법주정차 신고데이터 적합성 검토
 
+## 팀 공유 자료 버전
+
+- 기존 자료: https://team-project-6a5.pages.dev/ (기존 발행본 보존)
+- 2주차 진행 상황 · 버전 2: https://team-project-6a5.pages.dev/week2/
+- 버전 2는 추가 환경자료, 후보 25곳과 비후보 25곳의 비교, 시설 보유 비율과 지표 선택 지도를 담습니다.
+- `src/build_topic_brief.py`는 최신 공유 자료를 생성합니다. `src/package_week2.py`는 이를 `site/week2/`에 복사합니다. 기존 첫 화면의 기준본은 `output/published_before_week2.html`입니다.
+- 배포: `npx --yes wrangler@latest pages deploy site --project-name team-project --branch main`
+- 다운로드 원자료·인증정보·QA 스크린샷은 커밋하지 않습니다.
+
 2026-11-20 수집·분석. 결과는 `output/report.html`, 독립 지도는 `output/seoul_map.html`입니다. 두 파일은 인증키나 외부 지도 호출 없이 열립니다. `output/share_report.zip`은 팀 공유용입니다.
 
 ## 실행

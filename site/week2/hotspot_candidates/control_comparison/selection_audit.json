@@ -1,0 +1,16 @@
+{
+  "grid_spacing_m": 75,
+  "road_max_distance_m": 20,
+  "boundary_inset_m": 100,
+  "candidate_center_exclusion_m": 200,
+  "candidate_member_exclusion_m": 30,
+  "eligible_pool": 77,
+  "low_report_pool": 39,
+  "low_report_threshold_100m": 265.0,
+  "selected_controls": 25,
+  "seed": "deterministic lowest report first then maximin",
+  "control_min_separation_m": 100,
+  "report_cache_rows": 77077,
+  "report_coordinates_precision": "6 decimal places",
+  "period": "2023-01-01 through 2025-09-30"
+}
