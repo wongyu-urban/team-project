@@ -40,6 +40,11 @@ js=js.replace('L.control.layers(null,',transit+'L.control.layers(null,',1)
 js=js.replace("{'후보-비교지 연결선':links", "{'지하철역 대표점':stations,'버스정류장 · 2026.11':busStops,'후보-비교지 연결선':links",1)
 js=js.replace('L.control.layers(null,',PARKING_SCRIPT+'L.control.layers(null,',1)
 js=js.replace("{'지하철역 대표점':stations", "{'등록 주차장 · 전국자료':registeredParking,'추가 공영주차장 · 위치 확인':additionalParking,'지하철역 대표점':stations",1)
+location_script='''function locationInfo(lat,lon){const coord=Number(lat).toFixed(7)+', '+Number(lon).toFixed(7);return `<hr><b>위치 좌표 · WGS84</b><br>위도: ${Number(lat).toFixed(7)}<br>경도: ${Number(lon).toFixed(7)}<br><label>위도, 경도 (클릭 후 복사)<input aria-label="위도 경도 좌표" readonly value="${coord}" onclick="this.select()" style="display:block;width:100%;min-width:210px;font:14px monospace;padding:6px;box-sizing:border-box"></label>`}'''
+js=js.replace('const matches=new Map',location_script+'const matches=new Map',1)
+js=js.replace("${p?'연결 비교지: '+p.id:'조건을 만족하는 비교지 미선정'}`", "${p?'연결 비교지: '+p.id:'조건을 만족하는 비교지 미선정'}${locationInfo(c.lat,c.lon)}`",1)
+js=js.replace('${p.road_name}<br>100m 점포:', '도로명: ${p.road_name} (건물번호 미확인)${locationInfo(p.lat,p.lon)}<hr>100m 점포:',1)
+js+="\nmap.on('click',e=>L.popup().setLatLng(e.latlng).setContent('<b>클릭한 지점</b>'+locationInfo(e.latlng.lat,e.latlng.lng)).openOn(map));\n"
 (O/'map.js').write_text(js,'utf8')
 (O/'map.html').write_text('''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>유사 조건 비교지 재선정 지도</title><link rel="stylesheet" href="../../yeoksam_map_assets/leaflet.css"><style>body{margin:0;font:16px/1.6 'Malgun Gothic',sans-serif}header{padding:12px 18px}h1{font-size:22px;margin:0}p{margin:6px 0}#map{height:740px}.leaflet-control-layers{max-width:250px}@media(max-width:600px){#map{height:650px}.leaflet-control-layers{font-size:11px;max-width:190px}}</style><header><h1>유사 조건 비교지 23곳 · 2026.11.30</h1><p>주황 원 H: 연결된 후보 · 회색 원 H: 미선정 후보 · 파랑 사각형 M: 새 비교지 · 보라: 제외 범위</p><p>M 번호는 연결된 H 번호입니다. 기존 C 번호와 다릅니다. 마커를 누르면 짝별 조건을 비교할 수 있습니다.</p></header><div id="map"></div><script src="../../yeoksam_map_assets/leaflet.js"></script><script src="map.js"></script></html>''','utf8')
 mapfile=O/'map.html'
@@ -47,6 +52,7 @@ maptext=mapfile.read_text('utf8').replace(' · 보라: 제외 범위','')
 maptext=maptext.replace('</header>','<p><span style="color:#7e22ce;font-weight:bold">■ 역: 지하철역 대표점</span> · <span style="color:#065f46;font-weight:bold">● 버스정류장</span> — 오른쪽 메뉴에서 표시를 켜고 끌 수 있습니다.</p><p style="font-size:13px">역은 출입구가 아닌 대표 좌표이며, 버스정류장은 2026.11.02 위치자료입니다.</p></header>')
 maptext=maptext.replace('</style>','.station-label{font-weight:bold;color:#581c87;border-color:#c4b5fd;background:white}</style>')
 maptext=maptext.replace('</header>','<p><b style="color:#334155">● P: 등록 주차장</b> · <b style="color:#be123c">● P+: 추가 공영주차장</b> — 클릭하면 시설명·주차면·요금 등 확인</p><p style="font-size:13px">주변 전국자료 '+str(len(payload['registeredParking']))+'곳과 추가자료 '+str(len(payload['additionalParking']))+'곳을 별도 표시합니다. 추가자료 전체 63곳 중 좌표 확인은 10곳이며, 현재 주변 범위에는 '+str(len(payload['additionalParking']))+'곳이 포함됩니다. 두 자료는 중복 가능성이 있어 합산하지 않습니다. 민간·부설주차장 전체나 실시간 빈자리를 뜻하지 않습니다.</p></header>')
+maptext=maptext.replace('마커를 누르면 짝별 조건을 비교할 수 있습니다.','마커를 누르면 짝별 조건과 위도·경도를 확인할 수 있습니다. 비교지는 도로명도 표시합니다. 지도 빈 곳을 클릭하면 해당 지점의 좌표가 나옵니다.')
 mapfile.write_text(maptext,'utf8')
 rows=''.join(f'<tr><th>{r.candidate_label} / {r.id}</th><td>{html.escape(r.road_name)}</td><td>{r.candidate_shops_2025_100:.0f} / {r.control_shops_2025_100:.0f}</td><td>{r.candidate_food_share_2025_100*100:.1f} / {r.control_food_share_2025_100*100:.1f}</td><td>{r.candidate_building_cover_100:.1f} / {r.control_building_cover_100:.1f}</td><td>{r.candidate_nearest_station:.0f} / {r.control_nearest_station:.0f}</td><td>{r.match_rms_sd:.2f}</td><td>{r.candidate_reports100:.0f} / {r.control_reports100:.0f}</td></tr>' for r in p.itertuples())
 sens=[]
