@@ -147,7 +147,8 @@ if facility_js.exists():
         facility_map.write_text(facility_text.replace('</body>',facility_tag+'</body>'),'utf8')
 from team_story import render as render_team_story, CSS as TEAM_CSS
 body=render_team_story(globals())
-css+=OUTLINE_CSS+TEAM_CSS
+from matched_summary import CSS as MATCHED_CSS
+css+=OUTLINE_CSS+TEAM_CSS+MATCHED_CSS
 out=O/'topic_brief.html';out.write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울 불법주정차 신고 · 팀 주제 검토</title><style>'+css+EXPLORER_CSS+'</style></head><body><main>'+body+'</main></body></html>',encoding='utf8')
 with zipfile.ZipFile(O/'topic_brief_share.zip','w',zipfile.ZIP_DEFLATED) as z:
     z.write(out,out.name);z.write(O/'yeoksam_points.html','yeoksam_points.html')
