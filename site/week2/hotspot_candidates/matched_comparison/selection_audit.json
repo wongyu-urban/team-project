@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-30",
+  "excluded_old_ids": [
+    "C01",
+    "C14",
+    "C20",
+    "C21",
+    "C15",
+    "C09",
+    "C18",
+    "C08"
+  ],
+  "exclusion_rule": "150m radius around each flagged point plus intersecting connected components of multifamily buildings >=250m2 buffered40m; conservative proxy, not verified parcel boundaries",
+  "sampling": "50m steps on named road centerlines; inset100m; outside buildings; candidate centers >=200m",
+  "pool_n": 261,
+  "matching_keys": [
+    "shops_2025_100",
+    "food_share_2025_100",
+    "building_cover_100",
+    "nearest_station"
+  ],
+  "shop_transform": "log1p",
+  "scale": "SD of all25 candidate backgrounds",
+  "per_variable_caliper_sd": 1.0,
+  "rms_caliper_sd": 0.75,
+  "road_class": "nearest road width >=20m versus <20m; proxy, not legal class",
+  "minimum_control_spacing_m": 100,
+  "report_used_for_selection": false,
+  "candidate_member_exclusion_used": false,
+  "matched_pairs": 23,
+  "unmatched": [
+    "H04",
+    "H14"
+  ],
+  "solver_success": true,
+  "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "eligible_edges": 452,
+  "candidate_centers_unchanged": true,
+  "limitations": [
+    "not causal matching on an intervention; hotspots preselected by reports",
+    "100m circles partly overlap; spatial dependence remains",
+    "apartment exclusion proxy may exclude surrounding streets and miss other compounds",
+    "road centerline presence does not prove public access",
+    "2026 building/road data vs2023-2025 reports; station representative not entrance",
+    "no streetscape variables scored yet"
+  ]
+}

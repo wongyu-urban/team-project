@@ -8,6 +8,9 @@ W.mkdir(exist_ok=True)
 for name in ('hotspot_candidates','yeoksam_map_assets'):
     shutil.copytree(O/name,W/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns('qa_*.png'))
 shutil.copy2(O/'yeoksam_points.html',W/'yeoksam_points.html')
+matched_report=W/'hotspot_candidates/matched_comparison/index.html'
+if matched_report.exists():
+    matched_report.write_text(matched_report.read_text('utf8').replace('../../topic_brief.html','../../index.html'),'utf8')
 text=(O/'topic_brief.html').read_text('utf8')
 text=text.replace('<title>서울 불법주정차 신고 · 팀 주제 검토</title>','<title>2주차 진행 상황 · 버전 2 | 서울 불법주정차 신고 분석</title>')
 text=text.replace('팀 공유용 · 현재까지의 분석 결과','2주차 진행 상황 · 버전 2 · 2026.11.29')
