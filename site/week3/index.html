@@ -14,6 +14,8 @@
 .drive-share h3{color:#111;margin:0 0 8px}
 .drive-share a{color:#111;font-weight:700}
 .drive-share .drive-actions{margin:14px 0}
+.drive-share #drive-uploader-mount iframe{display:block;width:100%;min-height:650px;border:1px solid #999;background:#fff}
+.drive-share #drive-uploader-mount>a{display:inline-block;margin-top:10px}
 .drive-share iframe{display:block;width:100%;height:500px;border:1px solid #aaa;background:#fff}
 .drive-share .caption{color:#444}
 @media(max-width:760px){.drive-share iframe{height:430px}}
@@ -56,14 +58,16 @@
 <span class="section-label">위치별 사진 수집함</span><h2>위치를 선택하고, 사진을 모아 완료 표시하세요</h2>
 <div class="drive-share" id="drive-share">
 <h3>팀 공용 사진함 · Google Drive</h3>
-<p>팀원이 함께 저장하고 확인할 사진은 Drive 폴더에 올립니다. 폴더를 열어 사진을 업로드하거나 아래에서 현재 파일을 확인하세요.</p>
+<p>아래 수집창에서 위치·촬영일·출처·메모를 입력하고 사진을 올리면 팀 공용 Drive 폴더에 저장됩니다.</p>
+<h3>위치별 사진 수집 · Drive 자동 저장</h3>
+<div id="drive-uploader-mount"></div>
 <div class="actions drive-actions"><a href="https://drive.google.com/drive/folders/1ZDO6Kf04TKx9bMP1CT1WBgbG8bPBZ0ON" target="_blank" rel="noopener">Drive 폴더 열기 · 사진 업로드 ↗</a></div>
 <p class="caption">팀원은 Google 계정 로그인과 폴더 편집 권한이 필요합니다. 권한이 없으면 폴더 소유자에게 편집 권한을 요청하세요.</p>
 <iframe title="팀 공용 WEEK 3 사진 폴더" src="https://drive.google.com/embeddedfolderview?id=1ZDO6Kf04TKx9bMP1CT1WBgbG8bPBZ0ON#grid" loading="lazy" referrerpolicy="no-referrer"></iframe>
 <p class="caption">서비스가 허용하고 저장 권한이 확인된 사진만 공유하세요. 카카오 로드뷰는 공식 화면에서 사람이 판독하며, 화면 저장·공유나 외부 AI 분석은 해당 서비스의 이용 범위를 먼저 확인합니다.</p>
 </div>
-<h3>내 브라우저에서 위치별 조사 상태 관리</h3>
-<p>H10 사진은 H10에, 짝이 되는 비교지 사진은 M10에 첨부합니다. 여러 장을 저장한 뒤 해당 위치의 수집을 마치면 <b>수집 완료</b>를 눌러 주세요.</p>
+<h3>이 브라우저에서 위치별 임시 저장 · 분석</h3>
+<p>아래 도구는 이 기기에서 사진을 분석하거나 임시 정리할 때 사용합니다. 팀 공용 Drive 업로드에는 위의 <b>수집 완료 · Drive 저장</b> 창을 사용하세요.</p>
 <div class="note"><b>이 기기·브라우저에 저장됩니다.</b><p>새로고침해도 남지만 팀원에게 자동 공유되지는 않습니다. 브라우저 데이터 삭제·기기 변경에 대비해 <b>백업 내보내기</b>로 별도 보관하고, 다른 기기에서는 <b>백업 불러오기</b>를 이용하세요. HTML 파일만 전달하면 사진은 포함되지 않습니다.</p></div>
 <p id="collection-status" class="demo-status" role="status" aria-live="polite">저장 공간을 준비하고 있습니다…</p>
 <div class="collection-tools"><strong id="collection-progress">완료 0 / 46곳</strong><label>표시 <select id="collection-filter"><option value="all">전체 위치</option><option value="pending">미완료 위치</option><option value="done">완료 위치</option></select></label><button id="collection-export" type="button" disabled>백업 내보내기</button><label class="backup-upload">백업 불러오기<input id="collection-import" type="file" accept=".json,application/json" disabled></label></div>
@@ -111,6 +115,8 @@
 <link rel="stylesheet" href="photo-collection.css">
 <script src="collection-sites.js"></script>
 <script src="photo-collection.js"></script>
+<script src="apps-script-config.js"></script>
+<script src="apps-script-embed.js"></script>
 <script src="demo-sample.js"></script>
 <script src="segmentation-demo.js"></script>
 <script>document.getElementById('print').addEventListener('click',()=>window.print());</script>
