@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="역삼동 불법주정차 신고 핫스팟 23쌍의 로드뷰 수집 및 가로환경 분석 계획. 3주차 검토안.">
+<title>3주차 · 로드뷰 수집과 가로환경 분석 계획</title>
+<style>
+:root{--ink:#17283e;--sub:#526277;--blue:#245bb5;--teal:#087d70;--line:#d5dfe8;--pale:#eff5fc;--mint:#edf7f5;--warm:#9a4919;--paper:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:5px}main,.top-inner,.nav-inner{max-width:1120px;margin:auto;padding-left:32px;padding-right:32px}.top{border-bottom:1px solid var(--line)}.top-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:15px;padding-bottom:15px;font-size:14px}.top a{color:var(--sub)}.version{color:var(--blue);font-weight:700}.draft{border:1px solid #bacbdc;padding:3px 10px;color:var(--sub)}header{padding:38px 0 28px}.eyebrow{color:var(--blue);font-size:14px;font-weight:700;letter-spacing:.08em;margin:0 0 10px}h1{font-size:38px;line-height:1.4;letter-spacing:-1.5px;margin:0 0 16px}h2{font-size:27px;line-height:1.5;letter-spacing:-.6px;margin:8px 0 18px}h3{font-size:20px;line-height:1.6;margin:0 0 10px}p{margin:0 0 15px}.lead{font-size:20px;line-height:1.8;max-width:900px}.muted,.caption{color:var(--sub);font-size:14px}.caption{margin-top:12px}.nav{position:sticky;top:0;z-index:10;background:#fffffffa;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.nav-inner{display:flex;flex-wrap:wrap;gap:7px 25px;padding-top:12px;padding-bottom:12px}.nav a{font-size:15px;color:var(--ink);text-decoration:none}.nav a:hover{color:var(--blue);text-decoration:underline}section{padding:40px 0;border-bottom:1px solid var(--line)}.section-label{font-size:14px;letter-spacing:.05em;font-weight:700;color:var(--teal)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:25px}.metric{border-top:3px solid var(--blue);padding-top:10px}.metric:nth-child(2){border-color:var(--teal)}.metric:nth-child(3){border-color:#64748b}.metric strong{font-size:34px;line-height:1.4;display:block;font-variant-numeric:tabular-nums}.metric span{display:block;font-size:16px}.metric small{font-size:14px;color:var(--sub)}.question{border-left:4px solid var(--blue);background:var(--pale);padding:22px 26px;margin:20px 0}.question p{font-size:23px;line-height:1.7;margin:6px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}.two>div{min-width:0}.note{border-left:3px solid var(--teal);background:var(--mint);padding:16px 20px;margin:20px 0}.note p:last-child,.warning p:last-child{margin-bottom:0}.warning{border-left:3px solid var(--warm);background:#fff7ef;padding:16px 20px;margin:20px 0}.warning strong{color:var(--warm)}.plain-list{padding-left:22px;margin:8px 0 0}.plain-list li{margin-bottom:8px}.status{font-size:14px;font-weight:700;color:var(--teal);display:inline-block;margin-bottom:9px}.status.proposal{color:var(--blue)}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.75}caption{text-align:left;font-size:14px;color:var(--sub);padding:0 0 10px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:13px 14px}thead th{background:var(--pale);font-size:14px;color:#364c65}tbody th{font-weight:700;width:19%}td small{font-size:14px;color:var(--sub)}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:25px 0}.flow article{border-top:3px solid var(--teal);padding-top:13px}.flow b{display:block;font-size:18px;margin-bottom:7px}.flow p{font-size:15px;line-height:1.75}.flow .phase{font-size:14px;color:var(--teal);font-weight:700}.route-visual{padding:23px;background:#f5f8fb;margin:20px 0}.road{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;padding:12px 0}.road:before{content:"";height:2px;background:#8b9caf;position:absolute;left:16.5%;right:16.5%;top:30px}.point{position:relative}.point i{display:block;border:3px solid var(--blue);width:18px;height:18px;background:white;border-radius:50%;margin:10px auto 14px}.point:nth-child(2) i{background:var(--blue)}.point b{display:block;font-size:16px}.point span{font-size:14px;color:var(--sub)}.directions{display:block;font-size:14px;color:var(--teal);margin-top:6px}.equation{text-align:center;font-size:20px;font-weight:700;margin:18px 0 4px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:20px}.detail-grid article{border-top:2px solid var(--line);padding-top:15px}.detail-grid p{font-size:16px}.formula{padding:18px 22px;border-top:2px solid var(--blue);border-bottom:1px solid var(--line);margin:20px 0;font-size:19px}.formula small{display:block;font-size:14px;color:var(--sub);margin-top:5px}details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;font-size:17px}details>div{padding:15px 0 5px}code{font-size:14px;background:#f1f4f7;padding:2px 5px;overflow-wrap:anywhere}.decisions{counter-reset:decision;list-style:none;padding:0;margin:15px 0}.decisions li{display:grid;grid-template-columns:36px 1fr;gap:14px;border-top:1px solid var(--line);padding:15px 0}.decisions li:before{counter-increment:decision;content:counter(decision,decimal-leading-zero);color:var(--teal);font-size:15px;font-weight:700;padding-top:3px}.decisions b{display:block}.decisions span{color:var(--sub);font-size:15px}.sources{font-size:15px;line-height:1.8;padding-left:20px}.sources li{padding:5px 0}.footer{padding:25px 0 40px;color:var(--sub);font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}button{font:inherit;font-size:14px;color:var(--ink);background:white;border:1px solid #a8b8c8;padding:7px 14px;cursor:pointer}.skip{position:absolute;top:-100px;left:10px;background:white;padding:10px;z-index:30}.skip:focus{top:10px}@media(max-width:760px){main,.top-inner,.nav-inner{padding-left:20px;padding-right:20px}.top-inner{align-items:flex-start}.top-links{max-width:150px;text-align:right}header{padding:28px 0 20px}h1{font-size:29px;letter-spacing:-.9px}h2{font-size:24px}.lead{font-size:18px}.metrics{gap:15px}.metric strong{font-size:27px}.metric span{font-size:14px}.metric small{font-size:13px}.nav{position:static}.nav-inner{gap:8px 18px}.two,.detail-grid{grid-template-columns:1fr;gap:22px}.flow{grid-template-columns:1fr 1fr;gap:20px}.question{padding:18px}.question p{font-size:20px}section{padding:30px 0}table.responsive,table.responsive tbody,table.responsive tr,table.responsive td,table.responsive tbody th{display:block;width:100%}table.responsive thead{display:none}table.responsive tr{border-bottom:1px solid var(--line);padding:10px 0}table.responsive th,table.responsive td{border:0;padding:6px 0}table.responsive tbody th{color:var(--blue)}table.responsive td[data-label]:before{content:attr(data-label) " · ";font-weight:700;font-size:14px;color:var(--sub)}.route-visual{padding:15px 10px}.road{gap:7px}.point b{font-size:14px}.point span,.directions{font-size:13px}.equation{font-size:17px}.formula{font-size:17px}.draft{white-space:nowrap}.top-inner{font-size:13px}}@media print{body{font-size:10pt;color:#17283e}.top,.nav,.actions,.skip{display:none}main{max-width:none;padding:0}header{padding:0 0 15px}h1{font-size:24pt}h2{font-size:18pt}h3{font-size:13pt}section{padding:20px 0}p,td,th{orphans:3;widows:3}.question,.note,.warning,.flow article,.detail-grid article,tr{break-inside:avoid}.caption,.muted{font-size:9pt}a{color:inherit}details{display:block}h2,h3{break-after:avoid}.footer{padding-bottom:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.share-flow{grid-template-columns:repeat(3,1fr)}@media(max-width:760px){.share-flow{grid-template-columns:1fr;gap:12px}}
+</style>
+<style>
+.drive-share{margin:28px 0;padding:20px 0;border-top:2px solid #111;border-bottom:1px solid #aaa;color:#111}
+.drive-share h3{color:#111;margin:0 0 8px}
+.drive-share a{color:#111;font-weight:700}
+.drive-share .drive-actions{margin:14px 0}
+.drive-share iframe{display:block;width:100%;height:500px;border:1px solid #aaa;background:#fff}
+.drive-share .caption{color:#444}
+@media(max-width:760px){.drive-share iframe{height:430px}}
+</style>
+</head>
+<body>
+<a href="#research" class="skip">본문으로 이동</a>
+<div class="top"><div class="top-inner"><span class="version">스마트시티 융합기술세미나 · 팀프로젝트</span><div class="top-links"><a href="/">1주차</a> &nbsp; / &nbsp; <a href="/week2/">2주차</a> &nbsp; / &nbsp; <b>3주차</b></div></div></div>
+<main><header>
+<p class="eyebrow">WEEK 3 · 사진 수집 전 연구 방향 공유</p>
+<h1>로드뷰로 거리 환경을 살펴보고,<br>핫스팟과 비교지의 차이를 분석합니다</h1>
+<p class="lead">선정한 23쌍의 사진을 같은 기준으로 모으고,<br>사람의 관찰과 이미지 분석을 함께 활용하려고 합니다.</p>
+<p class="muted"><span class="draft">팀 공유용 검토안 · 미발행</span> &nbsp; 2026.12.02</p>
+</header></main>
+<nav class="nav" aria-label="페이지 목차"><div class="nav-inner"><a href="#research">연구 방향</a><a href="#capture">수집 유의사항</a><a href="#locations">위치 지도</a><a href="#collection">사진 수집함</a><a href="#drive-share">Drive 공유 폴더</a><a href="#analysis">활용 방법</a><a href="#demo">분석 체험</a></div></nav>
+<main>
+<section id="research">
+<span class="section-label">현재 연구 방향</span><h2>주변 조건은 비슷해도, 거리의 모습은 다를 수 있습니다</h2>
+<p>현재 핫스팟 23곳과 주변 상업·건축 환경이 유사한 비교지 23곳을 선정했습니다. 다음 단계에서는 로드뷰를 통해 <b>보도, 차량 진입을 막는 시설, 건물 앞 공간 등</b>을 살펴보려고 합니다.</p>
+<div class="question"><span class="status proposal">우리가 알아보려는 것</span><p>핫스팟과 비교지는 거리 공간이 어떻게 다르고,<br>이 차이는 신고량과 어떤 관련이 있을까?</p></div>
+<p class="caption">비교지는 주변 조건이 비슷한 곳이며, 반드시 신고가 적은 곳은 아닙니다. 환경과 신고량을 함께 비교하되, 환경이 신고의 원인이라고 단정하지 않습니다.</p>
+</section>
+<section id="capture">
+<span class="section-label">사진 수집 시 유의사항</span><h2>나중에 비교할 수 있도록, 같은 방식으로 모읍니다</h2>
+<div class="detail-grid">
+<article><h3>비슷한 범위와 방향으로</h3><p>각 위치의 주변을 여러 방향에서 확인합니다. 특정 특징이 잘 보이는 장면만 골라 모으지 않고, 촬영 위치와 확대 정도를 최대한 통일합니다.</p></article>
+<article><h3>촬영 시기를 확인하기</h3><p>가능하면 비슷한 연도와 계절의 사진을 사용합니다. 사진을 저장한 날짜와 영상이 실제로 촬영된 날짜는 구분합니다.</p></article>
+<article><h3>가려진 부분은 따로 기록하기</h3><p>차량이나 공사 때문에 보이지 않는 부분은 ‘없음’이 아니라 ‘판단 불가’로 남깁니다. 한 장에 보이는 차량만으로 상습 주차를 판단하지 않습니다.</p></article>
+<article><h3>출처와 위치를 함께 남기기</h3><p>어느 위치의 어떤 방향인지, 촬영일과 원본 링크를 기록합니다. 사용할 서비스의 이미지 저장·공유·분석 가능 범위도 먼저 확인합니다.</p></article>
+</div>
+<div class="note"><b>전체 수집 전에 몇 쌍을 먼저 시험합니다.</b><p>필요한 요소가 잘 보이는지, 팀원들이 같은 기준으로 판단할 수 있는지 확인한 뒤 전체 위치로 확대합니다.</p></div>
+</section>
+<section id="locations">
+<span class="section-label">2주차 선정 지도</span><h2>지도에서 H와 M의 위치를 확인하세요</h2>
+<p>같은 번호의 H와 M이 한 쌍입니다. 마커를 누르면 좌표와 주변 조건을 확인할 수 있습니다.</p>
+<iframe id="matched-map" title="2주차 유사 조건 비교지 23쌍 OpenStreetMap 지도" src="/week2/hotspot_candidates/matched_comparison/map.html" loading="lazy"></iframe>
+<p class="caption"><a href="/week2/hotspot_candidates/matched_comparison/map.html" target="_blank" rel="noopener">지도 크게 열기</a> · 배경지도는 인터넷 연결이 필요합니다. 회색 H04·H14는 비교지가 연결되지 않아 아래 수집함에서는 제외했습니다.</p>
+</section>
+<section id="collection">
+<span class="section-label">위치별 사진 수집함</span><h2>위치를 선택하고, 사진을 모아 완료 표시하세요</h2>
+<div class="drive-share" id="drive-share">
+<h3>팀 공용 사진함 · Google Drive</h3>
+<p>팀원이 함께 저장하고 확인할 사진은 Drive 폴더에 올립니다. 폴더를 열어 사진을 업로드하거나 아래에서 현재 파일을 확인하세요.</p>
+<div class="actions drive-actions"><a href="https://drive.google.com/drive/folders/1ZDO6Kf04TKx9bMP1CT1WBgbG8bPBZ0ON" target="_blank" rel="noopener">Drive 폴더 열기 · 사진 업로드 ↗</a></div>
+<p class="caption">팀원은 Google 계정 로그인과 폴더 편집 권한이 필요합니다. 권한이 없으면 폴더 소유자에게 편집 권한을 요청하세요.</p>
+<iframe title="팀 공용 WEEK 3 사진 폴더" src="https://drive.google.com/embeddedfolderview?id=1ZDO6Kf04TKx9bMP1CT1WBgbG8bPBZ0ON#grid" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<p class="caption">서비스가 허용하고 저장 권한이 확인된 사진만 공유하세요. 카카오 로드뷰는 공식 화면에서 사람이 판독하며, 화면 저장·공유나 외부 AI 분석은 해당 서비스의 이용 범위를 먼저 확인합니다.</p>
+</div>
+<h3>내 브라우저에서 위치별 조사 상태 관리</h3>
+<p>H10 사진은 H10에, 짝이 되는 비교지 사진은 M10에 첨부합니다. 여러 장을 저장한 뒤 해당 위치의 수집을 마치면 <b>수집 완료</b>를 눌러 주세요.</p>
+<div class="note"><b>이 기기·브라우저에 저장됩니다.</b><p>새로고침해도 남지만 팀원에게 자동 공유되지는 않습니다. 브라우저 데이터 삭제·기기 변경에 대비해 <b>백업 내보내기</b>로 별도 보관하고, 다른 기기에서는 <b>백업 불러오기</b>를 이용하세요. HTML 파일만 전달하면 사진은 포함되지 않습니다.</p></div>
+<p id="collection-status" class="demo-status" role="status" aria-live="polite">저장 공간을 준비하고 있습니다…</p>
+<div class="collection-tools"><strong id="collection-progress">완료 0 / 46곳</strong><label>표시 <select id="collection-filter"><option value="all">전체 위치</option><option value="pending">미완료 위치</option><option value="done">완료 위치</option></select></label><button id="collection-export" type="button" disabled>백업 내보내기</button><label class="backup-upload">백업 불러오기<input id="collection-import" type="file" accept=".json,application/json" disabled></label></div>
+<div class="collection-layout"><div><p class="caption">각 행은 한 쌍입니다. H: 핫스팟 · M: 비교지</p><div id="collection-sites" aria-label="46개 수집 위치"></div></div>
+<div class="collection-editor"><h3 id="collection-title">위치 선택</h3><p id="collection-location" class="caption"></p>
+<label class="collection-field">영상 촬영일 <input id="collection-date" type="date"><small>날짜를 모르면 비워 두고, 연월만 알면 사진 메모에 적어 주세요.</small></label>
+<label class="collection-field">출처 링크 <input id="collection-source" type="url" placeholder="로드뷰 원본 링크"></label>
+<label class="collection-field">사진 메모 <input id="collection-note" type="text" maxlength="500" placeholder="예: 중심 지점에서 북쪽 방향 / 2025년 6월 영상"></label>
+<label class="collection-field">사진 첨부 <input id="collection-files" type="file" multiple accept="image/jpeg,image/png,image/webp" disabled><small>위의 촬영일·출처·메모는 이번에 첨부하는 사진에 함께 저장됩니다. JPG·PNG·WebP, 장당 15MB 이하.</small></label>
+<div class="collection-actions"><button id="collection-complete" type="button" disabled>수집 완료</button><span id="collection-current-state"></span></div>
+<div id="collection-gallery"></div>
+</div></div>
+<dialog id="collection-preview"><div class="dialogtop"><strong id="collection-preview-name"></strong><button type="button" id="collection-preview-close">닫기</button></div><img id="collection-preview-image" alt="첨부 사진 확대 보기"></dialog>
+</section>
+<section id="analysis">
+<span class="section-label">수집한 사진의 활용</span><h2>사람이 관찰하고, 모델이 수치로 보완합니다</h2>
+<div class="two">
+<div><span class="status">사람이 확인할 내용</span><h3>거리 공간이 어떻게 구성되어 있는가</h3><p>보도와 차도가 분리되어 있는지, 보도가 끊기거나 막힌 곳은 없는지, 볼라드나 차량 출입구·건물 앞 빈 공간이 있는지 확인합니다.</p></div>
+<div><span class="status proposal">이미지 모델로 확인할 내용</span><h3>사진에서 어떤 요소가 얼마나 보이는가</h3><p>수업에서 배운 SegFormer를 활용해 도로·보도·건물·식생 등을 구분하고 비율을 계산합니다. 이미 학습된 모델이므로 먼저 별도 학습 없이 적용할 수 있습니다.</p></div>
+</div>
+<div class="flow share-flow"><article><b>사진을 모으고</b><p>같은 기준으로 위치별 사진 수집</p></article><article><b>환경을 정리한 뒤</b><p>사람의 관찰 + 모델의 분류 결과</p></article><article><b>23쌍을 비교합니다</b><p>반복되는 차이와 예외 사례 확인</p></article></div>
+<p class="caption">모델의 분류는 사람이 확인합니다. 사진 속 비율은 실제 도로 폭·면적이나 불법주정차율과 다릅니다.</p>
+</section>
+<section id="demo">
+<span class="section-label">사진 분석 예시</span><h2>사진 한 장으로 분석 과정을 확인해 보세요</h2>
+<p>이미 학습된 모델이 사진 속 도로·보도·건물 등을 구분합니다. <b>연습 사진 불러오기 → 사진 분석하기</b>를 눌러 결과를 확인하거나, 직접 사진을 선택해 보세요.</p>
+<div class="demo-toolbar"><button type="button" id="demo-sample">연습 사진 불러오기</button><label class="upload-label" for="demo-file">내 사진 선택<input id="demo-file" type="file" accept="image/jpeg,image/png,image/webp"></label><button type="button" id="demo-run" disabled>사진 분석하기</button><button type="button" id="demo-reset" disabled>초기화</button></div>
+<p class="caption">사진은 서버로 전송하지 않습니다. 첫 분석은 인터넷 연결과 모델 로딩 시간이 필요합니다. JPG·PNG·WebP, 최대 15MB.</p>
+<div id="demo-status" class="demo-status" role="status" aria-live="polite">사진을 선택하면 시작할 수 있습니다. 연습 사진은 해외 거리이며 연구 대상 사진이 아닙니다.</div>
+<div id="demo-workspace" hidden>
+<p id="demo-image-info" class="caption"></p>
+<div class="demo-views"><figure><figcaption>입력 사진</figcaption><canvas id="demo-original" role="img" aria-label="선택한 원본 사진"></canvas></figure><figure><figcaption id="demo-output-caption">분석 결과 · 아직 실행 전</figcaption><div class="result-frame"><canvas id="demo-overlay" role="img" aria-label="사진에 겹친 모델 분할 결과"></canvas><div id="demo-placeholder">분석하면 분류 영역이 여기에 표시됩니다.</div></div></figure></div>
+<div id="demo-results" hidden>
+<div class="demo-controls"><label>보기 <select id="demo-mode"><option value="overlay">원본 + 분할 중첩</option><option value="mask">분할 영역만</option><option value="original">원본만</option></select></label><label>색상 진하기 <input id="demo-opacity" type="range" min="0" max="100" value="55"><output id="demo-opacity-value">55%</output></label><button id="demo-all" type="button">전체 항목 보기</button></div>
+<p id="demo-inspect" class="caption">오른쪽 사진을 클릭하면 해당 픽셀의 예측 항목을 확인할 수 있습니다. 아래 항목을 선택하면 해당 영역만 강조합니다.</p>
+<div class="demo-report"><div><h3>사진 전체의 항목별 비율</h3><div id="demo-bars" aria-label="분류 항목과 비율"></div></div><aside class="demo-reading"><h3>결과는 이렇게 봅니다</h3><p id="demo-summary"></p><p>비율은 <b>사진에서 해당 요소가 보이는 비중</b>입니다. 실제 도로 폭이나 불법주정차율을 뜻하지 않습니다.</p><p>항목을 눌러 표시된 영역이 맞는지 원본과 비교해 보세요. 모델이 틀린 부분은 사람이 확인해야 합니다.</p><p id="demo-selected">전체 항목 표시 중</p><div class="demo-downloads"><button id="demo-csv" type="button">비율 CSV 저장</button><button id="demo-png" type="button">현재 결과 PNG 저장</button></div></aside></div>
+</div></div>
+<details><summary>모델과 출처가 궁금하다면</summary><div><p>수업에서 사용한 NVIDIA SegFormer-b0 Cityscapes 모델의 <a href="https://huggingface.co/Xenova/segformer-b0-finetuned-cityscapes-1024-1024" target="_blank" rel="noopener noreferrer">Xenova ONNX 변환본</a>을 <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noopener noreferrer">Transformers.js</a>로 실행합니다. 도로·보도·건물·식생 등을 포함한 19개 클래스이며, 볼라드·주차구획·불법주정차 여부는 별도로 분류하지 않습니다.</p><p>체험에서는 fp32 모델, 512×512 모델 입력을 사용하고 긴 변이 최대 1024px인 분석 사진 크기로 결과를 복원합니다. 작은 경계가 달라질 수 있으므로 수업 Python 실행 결과와 완전히 동일한 수치를 보장하지 않습니다. 실제 연구에서는 처리 조건을 고정하고 별도 정확도 검증을 거쳐야 합니다.</p><p>연습 사진: <a href="https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/cityscapes.png" target="_blank" rel="noopener noreferrer">Hugging Face Transformers.js 모델 사용 예제의 Cityscapes 이미지</a>. 작동 확인용이며 역삼동 분석 자료가 아닙니다. 선택한 파일과 추론 결과는 페이지를 새로고침하면 사라지고, 내려받은 모델은 브라우저 캐시에 남을 수 있습니다.</p><p class="caption">프로그램은 사진 속 모든 픽셀을 학습된 클래스 중 하나로 분류합니다. 실제로 존재하지 않는 요소가 오분류될 수 있으며, “비율 0%”도 해당 시설이 현장에 없다는 증거는 아닙니다.</p></div></details>
+</section>
+<div class="note"><b>다음 단계</b><p>일부 위치의 사진으로 수집·관찰 방식을 점검한 뒤, 전체 23쌍의 사진을 모아 비교 분석을 진행합니다.</p></div>
+<details><summary>이전 진행 자료 보기</summary><div><p><a href="/week2/">2주차 진행 상황</a> · <a href="/week2/hotspot_candidates/matched_comparison/index.html">비교지 선정 결과</a> · <a href="/week2/hotspot_candidates/matched_comparison/map.html">23쌍 위치 지도</a></p></div></details>
+<footer class="footer"><div class="actions"><span>3주차 · 사진 수집 전 연구 방향 공유</span><button type="button" id="print">인쇄 / PDF 저장</button><a href="#research">처음으로</a></div><p class="caption">현재는 수집 전 계획을 공유하는 단계입니다. 체험 결과는 연구 대상 전체의 분석 결과가 아닙니다. 로컬 검토본으로 보관하며 아직 발행하지 않았습니다.</p></footer>
+</main>
+<link rel="stylesheet" href="segmentation-demo.css">
+<link rel="stylesheet" href="photo-collection.css">
+<script src="collection-sites.js"></script>
+<script src="photo-collection.js"></script>
+<script src="demo-sample.js"></script>
+<script src="segmentation-demo.js"></script>
+<script>document.getElementById('print').addEventListener('click',()=>window.print());</script>
+</body></html>

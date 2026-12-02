@@ -4,6 +4,8 @@
 
 - 기존 자료: https://team-project-6a5.pages.dev/ (기존 발행본 보존)
 - 2주차 진행 상황 · 버전 2: https://team-project-6a5.pages.dev/week2/
+- 3주차 로드뷰 수집과 가로환경 분석 계획: https://team-project-6a5.pages.dev/week3/
+- 3주차 팀 사진 폴더: https://drive.google.com/drive/folders/1ZDO6Kf04TKx9bMP1CT1WBgbG8bPBZ0ON (팀원 편집 권한 설정 완료)
 - 버전 2는 추가 환경자료, 후보 25곳과 비후보 25곳의 비교, 시설 보유 비율과 지표 선택 지도를 담습니다.
 - `src/build_topic_brief.py`는 최신 공유 자료를 생성합니다. `src/package_week2.py`는 이를 `site/week2/`에 복사합니다. 기존 첫 화면의 기준본은 `output/published_before_week2.html`입니다.
 - 배포: `npx --yes wrangler@latest pages deploy site --project-name team-project --branch main`
